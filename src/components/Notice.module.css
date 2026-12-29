@@ -1,0 +1,10 @@
+.notice { margin: 0 0 18px; padding: 12px 14px; border: 1px solid #e7b6aa; border-radius: 5px; background: #fff4f0; color: #853b2d; font-size: 13px; }
+.success { border-color: #b7cfbd; background: #f0f7f1; color: #315746; }
+.loading { min-height: 140px; display: flex; align-items: center; justify-content: center; gap: 11px; color: #69736b; font-size: 14px; }
+.spinner { width: 17px; height: 17px; border: 2px solid #cbd4cc; border-top-color: #315746; border-radius: 50%; animation: spin .75s linear infinite; }
+.empty { max-width: 430px; margin: 30px auto; padding: 34px 22px; text-align: center; }
+.emptyIcon { color: #d88965; font-size: 29px; }
+.empty h2 { margin: 12px 0 7px; color: #263a31; font: 600 24px/1.2 var(--font-display); }
+.empty p { margin: 0 auto 20px; color: #72766f; font-size: 14px; line-height: 1.7; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }

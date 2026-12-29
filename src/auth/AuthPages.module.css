@@ -1,0 +1,34 @@
+.authPage { min-height: 560px; display: grid; grid-template-columns: 1fr 1fr; }
+.authArt { position: relative; min-height: 520px; overflow: hidden; background: #dce7dc; }
+.artCircle { position: absolute; top: 15%; left: 22%; width: 310px; height: 310px; border: 1px solid rgba(68, 96, 74, .4); border-radius: 50%; }
+.artCircle::before, .artCircle::after { content: ''; position: absolute; top: 15%; left: 15%; width: 70%; height: 70%; border: 1px solid rgba(68, 96, 74, .3); border-radius: 50%; }
+.artCircle::after { top: 30%; left: 30%; width: 40%; height: 40%; background: #e6ba94; border: 0; }
+.artWords { position: absolute; top: 42%; left: 14%; color: #355440; font: italic clamp(38px, 5vw, 58px)/.95 var(--font-display); }
+.artCaption { position: absolute; bottom: 26px; left: 28px; color: #677868; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.authFormWrap { width: min(440px, calc(100% - 50px)); align-self: center; justify-self: center; padding: 40px 0; }
+.eyebrow { margin: 0 0 12px; color: #7d887c; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.authFormWrap h1 { margin: 0; color: #2d4035; font: 500 38px/1.08 var(--font-display); letter-spacing: -1.2px; }
+.intro { margin: 12px 0 25px; color: #757c72; font-size: 13px; line-height: 1.6; }
+.form { display: grid; gap: 16px; }
+.field { display: grid; gap: 7px; }
+.field label { color: #465348; font-size: 12px; font-weight: 700; }
+.field input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid #dcded7; border-radius: 4px; background: #fff; color: #334138; font: 14px var(--font-body); }
+.field input:focus { outline: 2px solid rgba(49, 87, 70, .2); border-color: #5e806d; }
+.hint { color: #858980; font-size: 10px; }
+.validation { color: #a34234; font-size: 11px; }
+.field [aria-invalid="true"] { border-color: #b14c3a; }
+.submit { margin-top: 3px; padding: 12px 15px; border: 0; border-radius: 4px; background: #315746; color: #fff; font: 600 12px var(--font-body); cursor: pointer; }
+.submit:hover { background: #244536; }
+.submit:disabled { opacity: .65; cursor: wait; }
+.submit span { margin-left: 8px; }
+.switchMode { margin-top: 19px; color: #73796f; font-size: 11px; }
+.switchMode a { color: #315746; font-weight: 700; }
+@media (max-width: 700px) {
+  .authPage { min-height: 0; grid-template-columns: 1fr; }
+  .authArt { min-height: 170px; }
+  .artCircle { top: -90px; left: 48%; width: 250px; height: 250px; }
+  .artWords { top: 39px; left: 25px; font-size: 38px; }
+  .artCaption { right: 20px; bottom: 16px; left: auto; font-size: 8px; }
+  .authFormWrap { width: calc(100% - 36px); padding: 34px 0 45px; }
+  .authFormWrap h1 { font-size: 34px; }
+}

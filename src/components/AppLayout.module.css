@@ -1,0 +1,95 @@
+.skipLink {
+  position: absolute;
+  top: -50px;
+  left: 12px;
+  z-index: 20;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fff;
+  color: #23332d;
+}
+
+.skipLink:focus { top: 12px; }
+
+.header {
+  border-bottom: 1px solid #e8e5de;
+  background: rgba(250, 249, 246, .96);
+}
+
+.headerInner {
+  width: min(1120px, calc(100% - 40px));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand, .footerBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #263a31;
+  text-decoration: none;
+  font: 700 20px/1 var(--font-display);
+  letter-spacing: -.7px;
+}
+
+.brandMark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d88965;
+  color: white;
+  font: 700 18px/1 var(--font-display);
+}
+
+.nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 26px); }
+.nav a, .textButton { color: #5a625b; font-size: 13px; font-weight: 600; text-decoration: none; }
+.nav a:hover, .nav .active, .textButton:hover { color: #315746; }
+.nav .writeLink {
+  padding: 11px 15px;
+  border-radius: 5px;
+  background: #315746;
+  color: #fff;
+}
+.writeLink span { margin-left: 5px; }
+.userName { color: #68716a; font-size: 12px; }
+.textButton { padding: 6px 0; border: 0; background: none; cursor: pointer; }
+.main { min-height: calc(100vh - 180px); }
+.globalNotice { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.globalNotice button { margin: -7px 0 15px; border: 0; background: transparent; color: #315746; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.globalNotice:empty { display: none; }
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 25px 0 32px;
+  border-top: 1px solid #e8e5de;
+  color: #85877f;
+  font-size: 11px;
+}
+.footerBrand { font-size: 16px; }
+
+@media (max-width: 700px) {
+  .headerInner { width: calc(100% - 28px); min-height: 68px; flex-wrap: wrap; padding: 13px 0 10px; }
+  .brand { font-size: 18px; }
+  .nav { width: 100%; justify-content: space-between; gap: 9px; }
+  .nav a, .textButton { font-size: 12px; }
+  .nav .writeLink { padding: 9px 10px; }
+  .userName { display: none; }
+  .footer { width: calc(100% - 32px); flex-wrap: wrap; }
+  .footer span:last-child { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .headerInner { width: calc(100% - 20px); }
+  .nav { gap: 7px; }
+  .nav .writeLink { padding: 8px; }
+}

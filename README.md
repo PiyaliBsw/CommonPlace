@@ -1,0 +1,91 @@
+# Commonplace Journal
+
+A full-stack blogging application built with React, Vite, Express, and JSON-file storage.
+
+## Requirements
+
+- Node.js 20.19 or newer, or 22.12 or newer
+- npm
+
+## Run locally
+
+1. Install dependencies:
+
+   ```sh
+   npm install
+   ```
+
+2. Copy `.env.example` to `.env`. Change `JWT_SECRET` to a long, random value before using the app beyond local development.
+
+3. Start the frontend and API together:
+
+   ```sh
+   npm run dev
+   ```
+
+4. Open the Vite URL printed in the terminal (normally `http://localhost:5173`). The API runs on `http://localhost:3000` and is proxied by Vite.
+
+The API creates `data/users.json` and `data/posts.json` on first start, then seeds the demo content when a data file is missing or empty. Existing non-empty files are never replaced during startup. To deliberately restore the demo data:
+
+```sh
+npm run reset-data
+```
+
+**Reset warning:** this command replaces both JSON data files with the demo accounts and stories.
+
+## Demo accounts
+
+| Name | Email | Password |
+| --- | --- | --- |
+| Avery Morgan | `avery@example.com` | `AveryPass123!` |
+| Jordan Lee | `jordan@example.com` | `JordanPass123!` |
+| Sam Rivera | `sam@example.com` | `SamPass123!` |
+
+## Tests and checks
+
+```sh
+npm test
+npm run lint
+npm run build
+```
+
+The API tests cover signup, signin, session persistence, signout, validation, post CRUD, pagination, and server-side post ownership checks.
+
+## Project structure
+
+```text
+server/
+  controllers/       HTTP request/response handlers
+  middleware/        Authentication and centralized errors
+  repositories/      The only layer that reads/writes JSON files
+  routes/            REST endpoint definitions
+  scripts/           Explicit data reset command
+  services/          Authentication, posts, and seeding logic
+  tests/             API integration tests
+src/
+  auth/              Authentication pages and context
+  components/        Shared layout, form, notice, and card components
+  hooks/             Shared request lifecycle hook
+  posts/             Public, detail, editor, and personal post pages
+  services/          Frontend API client
+  utils/             Shared date formatting
+```
+
+## API
+
+- `POST /api/auth/signup`
+- `POST /api/auth/signin`
+- `POST /api/auth/signout`
+- `GET /api/auth/me`
+- `GET /api/posts?page=1&limit=6`
+- `GET /api/posts/mine` (authenticated)
+- `GET /api/posts/:id`
+- `POST /api/posts` (authenticated)
+- `PUT /api/posts/:id` (owner only)
+- `DELETE /api/posts/:id` (owner only)
+
+Authentication uses bcrypt-hashed passwords and a signed JWT in an `httpOnly`, `SameSite=Strict` cookie. JSON mutations are serialized per file and persisted using temporary-file renames.
+
+## Production notes
+
+Set a strong `JWT_SECRET`, set `NODE_ENV=production` to enable secure cookies, and serve the frontend and API over HTTPS. JSON files are intended for a small demo or single-server deployment; use a database and shared session infrastructure for multi-instance production use.

@@ -1,0 +1,13 @@
+.form { display: grid; gap: 23px; }
+.field { display: grid; gap: 8px; }
+.field label { color: #39483e; font-size: 13px; font-weight: 700; }
+.field input, .field textarea { width: 100%; box-sizing: border-box; border: 1px solid #dcded7; border-radius: 5px; padding: 12px 13px; outline: none; background: #fff; color: #334138; font: 15px/1.5 var(--font-body); }
+.field input:focus, .field textarea:focus { border-color: #5e806d; box-shadow: 0 0 0 3px rgba(49, 87, 70, .12); }
+.field textarea { min-height: 230px; resize: vertical; }
+.field [aria-invalid="true"] { border-color: #b14c3a; }
+.hint, .validation { color: #868b82; font-size: 11px; }
+.validation { color: #a34234; }
+.submit { justify-self: start; border: 0; border-radius: 5px; padding: 12px 18px; background: #315746; color: white; font: 600 13px var(--font-body); cursor: pointer; }
+.submit:hover { background: #244536; }
+.submit:disabled { opacity: .65; cursor: wait; }
+.submit span { margin-left: 9px; }

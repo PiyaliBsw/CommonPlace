@@ -1,0 +1,90 @@
+.hero { background: #e8eee6; }
+.heroInner { width: min(1120px, calc(100% - 40px)); min-height: 382px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 48px; margin: auto; padding: 48px 0; box-sizing: border-box; }
+.heroText { padding: 12px 0; }
+.eyebrow { margin: 0 0 14px; color: #788273; font-size: 9px; font-weight: 700; letter-spacing: 1.6px; }
+.hero h1, .article h1, .editorPage h1 { margin: 0; color: #2c4035; font: 500 clamp(43px, 5vw, 63px)/1.02 var(--font-display); letter-spacing: -2.7px; }
+.hero h1 em, .invitation h2 em { color: #a86143; font-weight: 500; }
+.heroDescription { max-width: 380px; margin: 18px 0 21px; color: #68746a; font-size: 14px; line-height: 1.7; }
+.heroLink { color: #315746; font-size: 12px; font-weight: 700; text-decoration: none; }
+.heroLink span { margin-left: 9px; }
+.heroArt { position: relative; height: 282px; overflow: hidden; border-radius: 4px; background: #d3ded7; }
+.sun { position: absolute; top: 41px; right: 22%; width: 100px; height: 100px; border-radius: 50%; background: #e5b68f; }
+.hillBack, .hillFront { position: absolute; width: 135%; height: 190px; bottom: -95px; left: -20%; border-radius: 50% 50% 0 0; transform: rotate(-8deg); background: #8ca392; }
+.hillFront { bottom: -130px; left: 3%; transform: rotate(12deg); background: #526e5c; }
+.artLabel { position: absolute; right: 20px; bottom: 17px; color: #f5f0e5; text-align: right; font: italic 15px/1.2 var(--font-display); }
+.stories, .dashboard { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 61px 0 70px; }
+.sectionHeading, .pageTopline { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+.sectionHeading h2 { margin: 0; color: #2e4035; font: 500 34px/1.1 var(--font-display); letter-spacing: -1px; }
+.headingNote { padding-bottom: 4px; color: #888b82; font: italic 15px var(--font-display); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 31px; color: #777d74; font-size: 11px; }
+.pagination button, .retry { padding: 8px 10px; border: 0; background: transparent; color: #315746; font: 600 11px var(--font-body); cursor: pointer; }
+.pagination button:disabled { color: #b6b9b2; cursor: default; }
+.retry { display: block; margin: 10px auto; }
+.invitation { padding: 49px 20px 55px; border-top: 1px solid #e8e5de; background: #f3efe7; text-align: center; }
+.invitation .eyebrow { margin-bottom: 11px; }
+.invitation h2 { margin: 0; color: #304337; font: 500 36px/1.05 var(--font-display); letter-spacing: -1px; }
+.invitation > p:not(.eyebrow) { margin: 14px 0 17px; color: #75796f; font-size: 12px; }
+.invitation > a, .primaryLink { display: inline-block; padding: 11px 15px; border-radius: 4px; background: #315746; color: #fff; font-size: 11px; font-weight: 600; text-decoration: none; }
+.invitation > a span, .primaryLink span { margin-left: 8px; }
+.article { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 46px 0 80px; }
+.backLink { display: inline-block; margin-bottom: 34px; color: #66746a; font-size: 12px; text-decoration: none; }
+.article .eyebrow { margin-bottom: 14px; }
+.article h1 { font-size: clamp(42px, 6vw, 62px); line-height: 1.05; }
+.articleMeta { display: flex; flex-wrap: wrap; gap: 17px; margin: 18px 0 31px; padding-bottom: 20px; border-bottom: 1px solid #e8e5de; color: #83867e; font-size: 11px; }
+.articleMeta a { color: #315746; font-weight: 700; text-decoration: none; }
+.articleBody { color: #4f5c52; font: 17px/1.9 var(--font-body); white-space: pre-wrap; }
+.articleBody p { margin: 0 0 1.4em; }
+.articleEnd { padding-top: 21px; color: #a1a195; font: italic 14px var(--font-display); text-align: center; }
+.messagePage { width: min(650px, calc(100% - 40px)); min-height: 300px; margin: auto; padding-top: 50px; }
+.messagePage a { color: #315746; font-size: 13px; }
+.dashboard { min-height: 420px; }
+.pageTopline { align-items: center; margin-bottom: 8px; }
+.pageTopline h1 { margin: 0; color: #2d4035; font: 500 42px/1.1 var(--font-display); letter-spacing: -1.5px; }
+.pageTopline .eyebrow { margin-bottom: 10px; }
+.welcome { margin: 0 0 27px; color: #7a8077; font: italic 15px var(--font-display); }
+.myPosts { border-top: 1px solid #e4e3db; }
+.myPostRow { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 22px 40px 22px 0; border-bottom: 1px solid #e4e3db; }
+.myPostRow h2 { margin: 0 0 6px; font: 600 21px var(--font-display); }
+.myPostRow h2 a { color: #2e4035; text-decoration: none; }
+.myPostRow > div:first-child > p:last-child { max-width: 680px; margin: 0; color: #747970; font-size: 12px; line-height: 1.55; }
+.kicker { margin: 0 0 8px; color: #868a81; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.postActions { display: flex; align-items: center; gap: 13px; }
+.postActions a, .postActions button { border: 0; background: transparent; color: #315746; font: 600 11px var(--font-body); text-decoration: none; cursor: pointer; }
+.postActions button { color: #a44f3d; }
+.rowNumber { position: absolute; top: 22px; right: 0; color: #b2b4ac; font: italic 12px var(--font-display); }
+.editorPage { width: min(700px, calc(100% - 40px)); min-height: 580px; margin: 0 auto; padding: 44px 0 70px; }
+.editorPage .backLink { margin-bottom: 28px; }
+.editorPage h1 { font-size: 43px; }
+.editorIntro { margin: 12px 0 28px; color: #737b72; font: italic 15px/1.5 var(--font-display); }
+
+@media (max-width: 850px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .heroInner { gap: 25px; }
+  .heroArt { height: 250px; }
+}
+@media (max-width: 600px) {
+  .heroInner { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 24px; padding: 36px 0 30px; }
+  .hero h1 { font-size: 49px; }
+  .heroArt { height: 210px; }
+  .sun { width: 80px; height: 80px; }
+  .stories, .dashboard { width: calc(100% - 32px); padding: 39px 0 48px; }
+  .sectionHeading { align-items: flex-start; }
+  .sectionHeading h2 { font-size: 30px; }
+  .headingNote { max-width: 110px; text-align: right; font-size: 13px; }
+  .grid { grid-template-columns: 1fr; gap: 13px; }
+  .art { height: 155px; }
+  .pagination { gap: 10px; }
+  .invitation { padding: 40px 15px; }
+  .article { width: calc(100% - 34px); padding: 32px 0 58px; }
+  .article h1 { font-size: 43px; }
+  .articleBody { font-size: 16px; }
+  .dashboard { min-height: 390px; }
+  .pageTopline { align-items: flex-end; }
+  .pageTopline h1 { font-size: 36px; }
+  .primaryLink { padding: 10px 11px; white-space: nowrap; }
+  .myPostRow { grid-template-columns: 1fr; gap: 9px; padding-right: 35px; }
+  .postActions { justify-content: flex-start; }
+  .editorPage { width: calc(100% - 34px); padding-top: 34px; }
+  .editorPage h1 { font-size: 39px; }
+}

@@ -89,6 +89,7 @@ describe('post API', () => {
       .then((response) => {
         post = response.body.post
         assert.equal(post.authorId, alice.id)
+        assert.equal('likedBy' in post, false)
         assert.ok(post.createdAt)
         assert.equal(post.updatedAt, post.createdAt)
       })
@@ -174,6 +175,38 @@ describe('post API', () => {
     )
     assert.deepEqual(reads.map((response) => response.body.post.views).sort((a, b) => a - b), [1, 2, 3, 4, 5])
   })
+
+  it('requires sign-in and counts no more than one like per user', async () => {
+    const created = await aliceAgent.post('/api/posts')
+      .send({ title: 'A story worth liking', content: 'This story is long enough to receive a like.' })
+      .expect(201)
+    const id = created.body.post.id
+
+    await request(app).post(`/api/posts/${id}/like`).expect(401)
+    const anonymousPost = await request(app).get(`/api/posts/${id}`).expect(200)
+    assert.equal(anonymousPost.body.liked, false)
+    assert.equal(anonymousPost.body.post.likes, 0)
+    assert.equal('likedBy' in anonymousPost.body.post, false)
+
+    const duplicateLikes = await Promise.all(
+      Array.from({ length: 4 }, () => aliceAgent.post(`/api/posts/${id}/like`)),
+    )
+    assert.ok(duplicateLikes.every((response) => response.status === 200))
+    assert.ok(duplicateLikes.every((response) => response.body.likes === 1 && response.body.liked))
+
+    const alicePost = await aliceAgent.get(`/api/posts/${id}`).expect(200)
+    assert.equal(alicePost.body.liked, true)
+    assert.equal(alicePost.body.post.likes, 1)
+
+    const bobLike = await bobAgent.post(`/api/posts/${id}/like`).expect(200)
+    assert.deepEqual(bobLike.body, { likes: 2, liked: true })
+    const publicPost = await request(app).get(`/api/posts/${id}`).expect(200)
+    assert.equal(publicPost.body.post.likes, 2)
+    assert.equal(publicPost.body.liked, false)
+    await aliceAgent.post('/api/posts/missing/like').expect(404)
+    await request(app).post('/api/posts/missing/like').set('Cookie', 'blog_session=invalid-token').expect(401)
+    await aliceAgent.delete(`/api/posts/${id}`).expect(204)
+  })
 })
 
 describe('complete author journey', () => {
@@ -254,10 +287,12 @@ describe('startup demo data', () => {
       assert.equal(posts.body.posts[0].id, 'existing-post')
       assert.equal(posts.body.posts[0].views, 0)
       assert.equal(posts.body.posts[0].likes, 0)
+      assert.equal('likedBy' in posts.body.posts[0], false)
       assert.deepEqual(posts.body.posts[0].tags, [])
       const stored = JSON.parse(await readFile(path.join(existingDirectory, 'posts.json'), 'utf8'))
       assert.equal(stored[0].title, 'Existing story')
       assert.equal(stored[0].views, 0)
+      assert.deepEqual(stored[0].likedBy, [])
     } finally {
       await rm(existingDirectory, { recursive: true, force: true })
     }

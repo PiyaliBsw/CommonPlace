@@ -50,6 +50,7 @@ export async function seedIfEmpty(userRepository, postRepository) {
         updatedAt: createdAt,
         views: [48, 132, 76, 215, 91, 164, 57, 108, 189, 72, 143, 226][index],
         likes: [8, 24, 13, 37, 16, 29, 9, 18, 33, 12, 26, 41][index],
+        likedBy: [],
         tags: [
           ['mindfulness', 'morning'],
           ['gardening', 'slow living'],

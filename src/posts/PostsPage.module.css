@@ -31,8 +31,21 @@
 .backLink { display: inline-block; margin-bottom: 34px; color: #66746a; font-size: 12px; text-decoration: none; }
 .article .eyebrow { margin-bottom: 14px; }
 .article h1 { font-size: clamp(42px, 6vw, 62px); line-height: 1.05; }
-.articleMeta { display: flex; flex-wrap: wrap; gap: 17px; margin: 18px 0 31px; padding-bottom: 20px; border-bottom: 1px solid #e8e5de; color: #83867e; font-size: 11px; }
+.articleMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 31px; padding-bottom: 20px; border-bottom: 1px solid #e8e5de; color: #83867e; font-size: 11px; }
 .articleMeta a { color: #315746; font-weight: 700; text-decoration: none; }
+.articleStat, .articleEdit, .likeButton { box-sizing: border-box; display: inline-flex; min-height: 30px; align-items: center; justify-content: center; padding: 5px 10px; border: 1px solid #cdd8ce; border-radius: 20px; font: 600 11px/1 var(--font-body); }
+.articleStat { background: #f7f6f1; color: #68746a; }
+.articleMeta a.articleEdit { background: #e8eee6; color: #315746; }
+.likeButton { gap: 5px; background: #e8eee6; color: #315746; cursor: pointer; }
+.likeButton:hover:not(:disabled) { background: #dce8dd; }
+.likeButton:focus-visible { outline: 2px solid #315746; outline-offset: 3px; }
+.likeButton:disabled { cursor: default; opacity: .8; }
+.likeIcon { width: 14px; height: 14px; fill: transparent; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: color .15s ease, fill .15s ease, transform .15s ease; }
+.likeIconFilled { fill: currentColor; color: #b64e57; }
+.likeButton:hover:not(:disabled) .likeIcon { color: #b64e57; transform: scale(1.08); }
+.likePrompt, .likeError { margin: -17px 0 27px; color: #65756a; font-size: 12px; line-height: 1.6; }
+.likePrompt a { color: #315746; font-weight: 700; }
+.likeError { color: #a44f3d; }
 .articleTags { display: flex; flex-wrap: wrap; gap: 7px; margin: -17px 0 25px; }
 .articleTags span { padding: 5px 9px; border-radius: 20px; background: #e8eee6; color: #526957; font-size: 10px; }
 .articleBody { color: #4f5c52; font: 17px/1.9 var(--font-body); white-space: pre-wrap; }

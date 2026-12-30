@@ -54,7 +54,11 @@ export async function createApp({
     requireAuth,
     optionalAuthenticate(secret),
   ))
-  app.use('/api/posts', createPostRoutes(createPostController(postService), requireAuth))
+  app.use('/api/posts', createPostRoutes(
+    createPostController(postService),
+    requireAuth,
+    optionalAuthenticate(secret),
+  ))
   app.use('/api/chat', createChatRoutes(
     createChatController(chatService),
     rateLimit({

@@ -84,12 +84,14 @@ src/
 - `GET /api/posts?page=1&limit=6`
 - `GET /api/posts/mine` (authenticated)
 - `GET /api/posts/:id`
+- `POST /api/posts/:id/like` (authenticated, one like per account)
 - `POST /api/posts` (authenticated)
 - `PUT /api/posts/:id` (owner only)
 - `DELETE /api/posts/:id` (owner only)
 - `POST /api/chat` with `{ "message": "...", "messages": [] }` (10 requests per minute per client IP)
 
 Authentication uses bcrypt-hashed passwords and a signed JWT in an `httpOnly`, `SameSite=Strict` cookie. JSON mutations are serialized per file and persisted using temporary-file renames.
+Likes require a signed-in account. Each account can increase a post's like count only once; the server stores liker IDs privately in `posts.json` and returns only the current viewer's liked state.
 
 Chat requests accept a 1–500 character message and up to 10 recent user/assistant messages. The assistant uses read-only blog tools, a five-round call limit, and returns source post IDs/titles from tool results. Each single-post page open increments its view count. Existing posts are migrated at startup with missing view, like, and tag defaults; seeded demo posts have varied metrics and tags.
 

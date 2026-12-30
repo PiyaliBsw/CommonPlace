@@ -12,7 +12,7 @@ export function createPostService(postRepository, userRepository) {
       )
       const start = (page - 1) * limit
       return {
-        posts: posts.slice(start, start + limit),
+        posts: posts.slice(start, start + limit).map(toPublicPost),
         pagination: { page, limit, total: posts.length, pages: Math.ceil(posts.length / limit) },
       }
     },
@@ -20,13 +20,22 @@ export function createPostService(postRepository, userRepository) {
     async get(id) {
       const post = await postRepository.findById(id)
       if (!post) throw new HttpError(404, 'Post not found')
-      return post
+      return toPublicPost(post)
     },
 
-    async recordView(id) {
+    async recordView(id, viewerId) {
       const post = await postRepository.incrementViews(id)
       if (!post) throw new HttpError(404, 'Post not found')
-      return post
+      return {
+        post: toPublicPost(post),
+        liked: Boolean(viewerId && post.likedBy?.includes(viewerId)),
+      }
+    },
+
+    async like(id, userId) {
+      const post = await postRepository.addLike(id, userId)
+      if (!post) throw new HttpError(404, 'Post not found')
+      return { likes: post.likes, liked: true }
     },
 
     async getLatestPosts(limit) {
@@ -87,6 +96,7 @@ export function createPostService(postRepository, userRepository) {
       return (await postRepository.all())
         .filter((post) => post.authorId === authorId)
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .map(toPublicPost)
     },
 
     async create(input, authorId) {
@@ -100,10 +110,11 @@ export function createPostService(postRepository, userRepository) {
         updatedAt: now,
         views: 0,
         likes: 0,
+        likedBy: [],
         tags: normalizeTags(input.tags),
       }
       await postRepository.create(post)
-      return post
+      return toPublicPost(post)
     },
 
     async update(id, input, authorId) {
@@ -121,7 +132,7 @@ export function createPostService(postRepository, userRepository) {
         }
       })
       if (!post) throw new HttpError(404, 'Post not found')
-      return post
+      return toPublicPost(post)
     },
 
     async delete(id, authorId) {
@@ -131,6 +142,12 @@ export function createPostService(postRepository, userRepository) {
       if (!deleted) throw new HttpError(404, 'Post not found')
     },
   }
+}
+
+function toPublicPost(post) {
+  const result = { ...post }
+  delete result.likedBy
+  return result
 }
 
 function normalizeTags(input) {

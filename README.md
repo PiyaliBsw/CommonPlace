@@ -98,3 +98,14 @@ Chat requests accept a 1–500 character message and up to 10 recent user/assist
 ## Production notes
 
 Set a strong `JWT_SECRET`, set `NODE_ENV=production` to enable secure cookies, and serve the frontend and API over HTTPS. JSON files are intended for a small demo or single-server deployment; use a database and shared session infrastructure for multi-instance production use.
+
+### Deploying the frontend to Vercel
+
+Vercel builds the Vite frontend as a static site; it does not start `server/index.js` as a persistent Express server. The `api/[...path].js` function forwards Vercel `/api/*` requests and session cookies to the Express API.
+
+1. Deploy this repository to a Node host that supports a persistent disk. Use `npm start` as the start command.
+2. Mount a persistent disk on the API host and set `DATA_DIRECTORY` to its mount path. Also configure the API's `JWT_SECRET`, `NODE_ENV=production`, and `GEMINI_API_KEY` if chat should be enabled.
+3. In Vercel project settings, add `BACKEND_API_URL` with the API host's origin, for example `https://your-api-host.example.com`. Do not add `/api` to the end.
+4. Redeploy the Vercel project. Its `/api/*` paths will proxy to Express on the API host.
+
+Without a persistent disk or other persistent storage, JSON user and post data can be lost when the API host restarts or replaces an instance.

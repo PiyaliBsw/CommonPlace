@@ -9,7 +9,23 @@ async function request(path, options = {}) {
   })
 
   if (response.status === 204) return null
-  const payload = await response.json()
+  const contentType = response.headers.get('content-type') || ''
+  if (!contentType.toLowerCase().includes('application/json')) {
+    const error = new Error(
+      `The API returned HTTP ${response.status} instead of JSON. Check that the backend is deployed and Vercel routes /api to it.`,
+    )
+    error.status = response.status
+    throw error
+  }
+
+  let payload
+  try {
+    payload = await response.json()
+  } catch {
+    const error = new Error('The API returned invalid JSON. Check the backend deployment logs.')
+    error.status = response.status
+    throw error
+  }
   if (!response.ok) {
     const error = new Error(payload.error || 'The request could not be completed')
     error.status = response.status

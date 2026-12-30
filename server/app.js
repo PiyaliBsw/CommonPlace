@@ -22,7 +22,9 @@ import { seedIfEmpty } from './services/seedService.js'
 const here = path.dirname(fileURLToPath(import.meta.url))
 
 export async function createApp({
-  dataDirectory = path.resolve(here, '..', 'data'),
+  dataDirectory = process.env.DATA_DIRECTORY
+    ? path.resolve(process.env.DATA_DIRECTORY)
+    : path.resolve(here, '..', 'data'),
   jwtSecret = process.env.JWT_SECRET,
   seed = true,
   llmClient = createGeminiClient(),

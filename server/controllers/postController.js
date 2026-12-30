@@ -1,7 +1,7 @@
 export function createPostController(postService) {
   return {
     list: async (req, res) => res.json(await postService.list(req.query)),
-    get: async (req, res) => res.json({ post: await postService.get(req.params.id) }),
+    get: async (req, res) => res.json({ post: await postService.recordView(req.params.id) }),
     mine: async (req, res) => res.json({ posts: await postService.listMine(req.userId) }),
     create: async (req, res) => {
       const post = await postService.create(req.body ?? {}, req.userId)

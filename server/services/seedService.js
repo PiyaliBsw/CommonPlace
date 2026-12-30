@@ -48,6 +48,22 @@ export async function seedIfEmpty(userRepository, postRepository) {
         authorId: currentUsers[index % currentUsers.length].id,
         createdAt,
         updatedAt: createdAt,
+        views: [48, 132, 76, 215, 91, 164, 57, 108, 189, 72, 143, 226][index],
+        likes: [8, 24, 13, 37, 16, 29, 9, 18, 33, 12, 26, 41][index],
+        tags: [
+          ['mindfulness', 'morning'],
+          ['gardening', 'slow living'],
+          ['creativity', 'journaling'],
+          ['walking', 'neighborhood'],
+          ['cooking', 'food'],
+          ['focus', 'wellbeing'],
+          ['books', 'reading'],
+          ['creativity', 'play'],
+          ['travel', 'coast'],
+          ['work', 'habits'],
+          ['cooking', 'community'],
+          ['mindfulness', 'everyday'],
+        ][index],
       }
     })
     await postRepository.replaceAll(seededPosts)

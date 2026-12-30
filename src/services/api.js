@@ -31,4 +31,5 @@ export const api = {
   updatePost: (id, fields) =>
     request(`/posts/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(fields) }),
   deletePost: (id) => request(`/posts/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  chat: (fields) => request('/chat', { method: 'POST', body: JSON.stringify(fields) }),
 }

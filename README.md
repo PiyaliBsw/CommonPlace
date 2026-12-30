@@ -17,6 +17,8 @@ A full-stack blogging application built with React, Vite, Express, and JSON-file
 
 2. Copy `.env.example` to `.env`. Change `JWT_SECRET` to a long, random value before using the app beyond local development.
 
+   To enable the journal chat without a paid API plan, create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey) and add it to `GEMINI_API_KEY`. The default model is `gemini-3.1-flash-lite`, which currently has free-tier access and supports function calling. Free-tier quotas apply and may vary by model and region; Google may use free-tier data to improve its products. Set `GEMINI_MODEL` to another available Gemini model or `CHAT_TIMEOUT_MS` to adjust the provider timeout (default 45,000 ms). The key stays on the server and must not use a `VITE_` prefix.
+
 3. Start the frontend and API together:
 
    ```sh
@@ -50,6 +52,7 @@ npm run build
 ```
 
 The API tests cover signup, signin, session persistence, signout, validation, post CRUD, pagination, and server-side post ownership checks.
+They also cover legacy-post migration, view tracking, each read-only chat tool, model tool-call rounds, chat rate limits, timeouts, and provider failures.
 
 ## Project structure
 
@@ -61,6 +64,7 @@ server/
   routes/            REST endpoint definitions
   scripts/           Explicit data reset command
   services/          Authentication, posts, and seeding logic
+  llm/               Swappable Gemini API adapter
   tests/             API integration tests
 src/
   auth/              Authentication pages and context
@@ -83,8 +87,11 @@ src/
 - `POST /api/posts` (authenticated)
 - `PUT /api/posts/:id` (owner only)
 - `DELETE /api/posts/:id` (owner only)
+- `POST /api/chat` with `{ "message": "...", "messages": [] }` (10 requests per minute per client IP)
 
 Authentication uses bcrypt-hashed passwords and a signed JWT in an `httpOnly`, `SameSite=Strict` cookie. JSON mutations are serialized per file and persisted using temporary-file renames.
+
+Chat requests accept a 1–500 character message and up to 10 recent user/assistant messages. The assistant uses read-only blog tools, a five-round call limit, and returns source post IDs/titles from tool results. Each single-post page open increments its view count. Existing posts are migrated at startup with missing view, like, and tag defaults; seeded demo posts have varied metrics and tags.
 
 ## Production notes
 

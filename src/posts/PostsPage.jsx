@@ -108,10 +108,12 @@ export function PostDetailsPage() {
       <p className={styles.eyebrow}>FIELD NOTES <span>·</span> {formatDate(post.createdAt)}</p>
       <h1>{post.title}</h1>
       <div className={styles.articleMeta}>
-        <span>Shared with care</span>
+        <span>{post.views} views</span>
+        <span>{post.likes} likes</span>
         {post.updatedAt !== post.createdAt && <span>Updated {formatDate(post.updatedAt)}</span>}
         {user?.id === post.authorId && <Link to={`/posts/${post.id}/edit`}>Edit story</Link>}
       </div>
+      {post.tags?.length > 0 && <div className={styles.articleTags}>{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
       <div className={styles.articleBody}>{post.content.split(/\n{2,}/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
       <div className={styles.articleEnd}>— End of story —</div>
     </article>
@@ -204,7 +206,7 @@ export function PostEditorPage() {
           setLoadError('You can only edit your own stories.')
           return
         }
-        setInitialValues({ title: post.title, content: post.content })
+        setInitialValues({ title: post.title, content: post.content, tags: post.tags ?? [] })
       })
       .catch((requestError) => { if (active) setLoadError(requestError.message) })
       .finally(() => { if (active) setIsLoadingPost(false) })

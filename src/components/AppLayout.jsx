@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useAuth } from '../auth/useAuth'
 import { Notice } from './Notice'
+import { ChatWidget } from './ChatWidget'
 import styles from './AppLayout.module.css'
 
 export function AppLayout() {
@@ -58,6 +59,7 @@ export function AppLayout() {
         <span>A quieter corner of the internet.</span>
         <span>© {new Date().getFullYear()} Commonplace Journal</span>
       </footer>
+      <ChatWidget />
     </>
   )
 }

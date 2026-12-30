@@ -9,6 +9,7 @@ export function authenticate(secret) {
       req.userId = payload.sub
       return next()
     } catch {
+      
       return res.status(401).json({ error: 'Your session has expired; please sign in again' })
     }
   }

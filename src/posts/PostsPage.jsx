@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { useRequest } from '../hooks/useRequest'
 import { api } from '../services/api'
@@ -78,10 +78,15 @@ export function DiscoverPage() {
 
 export function PostDetailsPage() {
   const { id } = useParams()
-  const { user } = useAuth()
+  const location = useLocation()
+  const { user, isLoading: isAuthLoading } = useAuth()
   const [post, setPost] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
+  const [liked, setLiked] = useState(false)
+  const [isLiking, setIsLiking] = useState(false)
+  const [showLoginPrompt, setShowLoginPrompt] = useState(false)
+  const [likeError, setLikeError] = useState('')
 
   useEffect(() => {
     let active = true
@@ -90,15 +95,44 @@ export function PostDetailsPage() {
         if (!active) return null
         setIsLoading(true)
         setError('')
+        setPost(null)
+        setLiked(false)
+        setShowLoginPrompt(false)
+        setLikeError('')
         return api.getPost(id)
       })
       .then((result) => {
-        if (result && active) setPost(result.post)
+        if (result && active) {
+          setPost(result.post)
+          setLiked(result.liked)
+        }
       })
       .catch((requestError) => { if (active) setError(requestError.message) })
       .finally(() => { if (active) setIsLoading(false) })
     return () => { active = false }
   }, [id])
+
+  async function handleLike() {
+    if (isAuthLoading || isLiking || liked) return
+    if (!user) {
+      setShowLoginPrompt(true)
+      return
+    }
+
+    setShowLoginPrompt(false)
+    setLikeError('')
+    setIsLiking(true)
+    try {
+      const result = await api.likePost(id)
+      setPost((current) => current ? { ...current, likes: result.likes } : current)
+      setLiked(result.liked)
+    } catch (requestError) {
+      if (requestError.status === 401) setShowLoginPrompt(true)
+      else setLikeError(requestError.message)
+    } finally {
+      setIsLiking(false)
+    }
+  }
 
   if (isLoading) return <Loading label="Opening story" />
   if (error) return <section className={styles.messagePage}><Notice>{error}</Notice><Link to="/">Back to the journal</Link></section>
@@ -108,10 +142,33 @@ export function PostDetailsPage() {
       <p className={styles.eyebrow}>FIELD NOTES <span>·</span> {formatDate(post.createdAt)}</p>
       <h1>{post.title}</h1>
       <div className={styles.articleMeta}>
-        <span>Shared with care</span>
+        <span className={styles.articleStat}>{post.views} views</span>
+        <button
+          className={styles.likeButton}
+          type="button"
+          aria-label={liked ? `You liked ${post.title}` : `Like ${post.title}`}
+          aria-pressed={liked}
+          disabled={isAuthLoading || isLiking || liked}
+          onClick={handleLike}
+        >
+          <svg className={`${styles.likeIcon} ${liked ? styles.likeIconFilled : ''}`} viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span>{isLiking ? 'Liking…' : liked ? 'Liked' : 'Like'}</span>
+          <span aria-hidden="true">·</span>
+          <span>{post.likes}</span>
+        </button>
         {post.updatedAt !== post.createdAt && <span>Updated {formatDate(post.updatedAt)}</span>}
-        {user?.id === post.authorId && <Link to={`/posts/${post.id}/edit`}>Edit story</Link>}
+        {user?.id === post.authorId && <Link className={styles.articleEdit} to={`/posts/${post.id}/edit`}>Edit story</Link>}
       </div>
+      {showLoginPrompt && (
+        <p className={styles.likePrompt} role="status">
+          Sign in to like this story. <Link to="/signin" state={{ from: location }}>Sign in</Link>
+          {' or '}<Link to="/signup" state={{ from: location }}>create an account</Link>.
+        </p>
+      )}
+      {likeError && <p className={styles.likeError} role="alert">{likeError}</p>}
+      {post.tags?.length > 0 && <div className={styles.articleTags}>{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
       <div className={styles.articleBody}>{post.content.split(/\n{2,}/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
       <div className={styles.articleEnd}>— End of story —</div>
     </article>
@@ -204,7 +261,7 @@ export function PostEditorPage() {
           setLoadError('You can only edit your own stories.')
           return
         }
-        setInitialValues({ title: post.title, content: post.content })
+        setInitialValues({ title: post.title, content: post.content, tags: post.tags ?? [] })
       })
       .catch((requestError) => { if (active) setLoadError(requestError.message) })
       .finally(() => { if (active) setIsLoadingPost(false) })

@@ -27,8 +27,10 @@ export const api = {
   listPosts: (page = 1, limit = 6) => request(`/posts?page=${page}&limit=${limit}`),
   listMyPosts: () => request('/posts/mine'),
   getPost: (id) => request(`/posts/${encodeURIComponent(id)}`),
+  likePost: (id) => request(`/posts/${encodeURIComponent(id)}/like`, { method: 'POST' }),
   createPost: (fields) => request('/posts', { method: 'POST', body: JSON.stringify(fields) }),
   updatePost: (id, fields) =>
     request(`/posts/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(fields) }),
   deletePost: (id) => request(`/posts/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  chat: (fields) => request('/chat', { method: 'POST', body: JSON.stringify(fields) }),
 }
